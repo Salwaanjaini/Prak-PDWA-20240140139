@@ -1,0 +1,515 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Patiserie Cake Shop</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .hero{
+      background-image: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1400');
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+</head>
+
+<body class="bg-pink-50">
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+      <h1 class="text-4xl font-bold text-pink-500">
+        Patiserie
+      </h1>
+
+      <ul class="hidden md:flex gap-8 font-semibold text-gray-700">
+        <li><a href="#home" class="hover:text-pink-500">Home</a></li>
+        <li><a href="#menu" class="hover:text-pink-500">Menu</a></li>
+        <li><a href="#order" class="hover:text-pink-500">Pemesanan</a></li>
+      </ul>
+
+      <!-- MOBILE BUTTON -->
+      <button id="menuBtn" class="md:hidden text-3xl text-pink-500">
+        ☰
+      </button>
+
+    </div>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu" class="hidden md:hidden bg-pink-100 px-6 py-4">
+
+      <ul class="space-y-4 font-semibold text-gray-700">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#order">Pemesanan</a></li>
+      </ul>
+
+    </div>
+
+  </nav>
+
+
+  <!-- ================= HERO ================= -->
+  <section id="home" class="hero h-screen flex items-center">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="bg-white/70 p-10 rounded-3xl max-w-xl backdrop-blur-sm">
+
+        <h2 class="text-6xl font-bold text-pink-500 mb-5 leading-tight">
+          Bite Into Happiness
+        </h2>
+
+        <p class="text-gray-700 text-lg mb-8">
+          Nikmati cake premium dengan rasa manis, lembut,
+          dan tampilan elegan untuk setiap momen spesialmu.
+        </p>
+
+        <!-- BUTTON ORDER -->
+        <button id="startOrder"
+          class="bg-pink-500 hover:bg-pink-600 text-white px-8 py-4 rounded-full text-lg shadow-lg transition">
+
+          Order Sekarang
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= MENU ================= -->
+  <section id="menu" class="max-w-7xl mx-auto px-6 py-20">
+
+    <h2 class="text-center text-5xl font-bold text-pink-500 mb-4">
+      Menu Cakes
+    </h2>
+
+    <p class="text-center text-gray-600 mb-14">
+      Pilih cake favoritmu sebelum melakukan pemesanan.
+    </p>
+
+    <div class="grid md:grid-cols-4 gap-8">
+
+      <!-- CARD 1 -->
+      <div class="bg-white rounded-3xl shadow-lg overflow-hidden hover:scale-105 transition duration-300">
+
+        <img
+          src="https://images.unsplash.com/photo-1559622214-9caf173b0d0d?q=80&w=800"
+          class="w-full h-56 object-cover">
+
+        <div class="p-5 text-center">
+
+          <h3 class="text-2xl font-bold text-pink-500 mb-2">
+            Strawberry Cake
+          </h3>
+
+          <p class="text-gray-600 mb-4">
+            Cake stroberi premium lembut dan creamy.
+          </p>
+
+          <p class="text-2xl font-bold mb-5">
+            Rp 85.000
+          </p>
+
+          <button
+            class="orderBtn bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 rounded-full"
+            data-name="Strawberry Cake"
+            data-price="85000">
+
+            Pilih Menu
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- CARD 2 -->
+      <div class="bg-white rounded-3xl shadow-lg overflow-hidden hover:scale-105 transition duration-300">
+
+        <img
+          src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?q=80&w=800"
+          class="w-full h-56 object-cover">
+
+        <div class="p-5 text-center">
+
+          <h3 class="text-2xl font-bold text-pink-500 mb-2">
+            Pink Velvet
+          </h3>
+
+          <p class="text-gray-600 mb-4">
+            Velvet cake manis dengan cream premium.
+          </p>
+
+          <p class="text-2xl font-bold mb-5">
+            Rp 95.000
+          </p>
+
+          <button
+            class="orderBtn bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 rounded-full"
+            data-name="Pink Velvet"
+            data-price="95000">
+
+            Pilih Menu
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- CARD 3 -->
+      <div class="bg-white rounded-3xl shadow-lg overflow-hidden hover:scale-105 transition duration-300">
+
+        <img
+          src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=800"
+          class="w-full h-56 object-cover">
+
+        <div class="p-5 text-center">
+
+          <h3 class="text-2xl font-bold text-pink-500 mb-2">
+            Vanilla Cake
+          </h3>
+
+          <p class="text-gray-600 mb-4">
+            Vanilla cake lembut dan topping elegan.
+          </p>
+
+          <p class="text-2xl font-bold mb-5">
+            Rp 90.000
+          </p>
+
+          <button
+            class="orderBtn bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 rounded-full"
+            data-name="Vanilla Cake"
+            data-price="90000">
+
+            Pilih Menu
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- CARD 4 -->
+      <div class="bg-white rounded-3xl shadow-lg overflow-hidden hover:scale-105 transition duration-300">
+
+        <img
+          src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?q=80&w=800"
+          class="w-full h-56 object-cover">
+
+        <div class="p-5 text-center">
+
+          <h3 class="text-2xl font-bold text-pink-500 mb-2">
+            Berry Cake
+          </h3>
+
+          <p class="text-gray-600 mb-4">
+            Cake berry segar dengan rasa manis alami.
+          </p>
+
+          <p class="text-2xl font-bold mb-5">
+            Rp 88.000
+          </p>
+
+          <button
+            class="orderBtn bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 rounded-full"
+            data-name="Berry Cake"
+            data-price="88000">
+
+            Pilih Menu
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= FORM PEMESANAN ================= -->
+  <section id="order"
+    class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl p-10 mb-20">
+
+    <h2 class="text-center text-5xl font-bold text-pink-500 mb-10">
+      Form Pemesanan
+    </h2>
+
+    <form id="orderForm" class="space-y-6">
+
+      <!-- NAMA -->
+      <div>
+
+        <label class="font-semibold">
+          Nama Pemesan
+        </label>
+
+        <input
+          type="text"
+          id="customerName"
+          placeholder="Masukkan nama lengkap"
+          class="w-full border-2 border-pink-200 rounded-xl p-4 mt-2 focus:outline-none focus:border-pink-500">
+
+      </div>
+
+
+      <!-- PRODUK -->
+      <div>
+
+        <label class="font-semibold">
+          Menu Dipilih
+        </label>
+
+        <input
+          type="text"
+          id="productName"
+          readonly
+          class="w-full bg-pink-100 rounded-xl p-4 mt-2">
+
+      </div>
+
+
+      <!-- HARGA -->
+      <div>
+
+        <label class="font-semibold">
+          Harga
+        </label>
+
+        <input
+          type="text"
+          id="productPrice"
+          readonly
+          class="w-full bg-pink-100 rounded-xl p-4 mt-2">
+
+      </div>
+
+
+      <!-- JUMLAH -->
+      <div>
+
+        <label class="font-semibold">
+          Jumlah Pesanan
+        </label>
+
+        <input
+          type="number"
+          id="quantity"
+          min="1"
+          value="1"
+          class="w-full border-2 border-pink-200 rounded-xl p-4 mt-2">
+
+      </div>
+
+
+      <!-- ALAMAT -->
+      <div>
+
+        <label class="font-semibold">
+          Alamat
+        </label>
+
+        <textarea
+          id="address"
+          rows="4"
+          placeholder="Masukkan alamat lengkap"
+          class="w-full border-2 border-pink-200 rounded-xl p-4 mt-2"></textarea>
+
+      </div>
+
+
+      <!-- TOTAL -->
+      <div>
+
+        <label class="font-semibold">
+          Total Harga
+        </label>
+
+        <input
+          type="text"
+          id="totalPrice"
+          readonly
+          class="w-full bg-pink-100 rounded-xl p-4 mt-2">
+
+      </div>
+
+
+      <!-- BUTTON -->
+      <button
+        type="submit"
+        class="w-full bg-pink-500 hover:bg-pink-600 text-white py-4 rounded-2xl text-xl font-bold shadow-lg transition">
+
+        Pesan Sekarang
+      </button>
+
+    </form>
+
+  </section>
+
+
+  <!-- ================= HASIL ================= -->
+  <section id="result"
+    class="hidden max-w-4xl mx-auto bg-green-100 border border-green-400 rounded-3xl p-10 mb-20">
+
+    <h2 class="text-4xl font-bold text-green-700 mb-6">
+      Pesanan Berhasil!
+    </h2>
+
+    <div id="resultText" class="text-lg text-gray-700 space-y-2"></div>
+
+  </section>
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-pink-500 text-white py-10 text-center">
+
+    <h2 class="text-3xl font-bold mb-3">
+      Patiserie Cake Shop
+    </h2>
+
+    <p>
+      Sweet cakes for sweet moments ❤
+    </p>
+
+  </footer>
+
+
+  <!-- ================= JAVASCRIPT DOM ================= -->
+  <script>
+
+    // MOBILE MENU
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+
+
+    // ================= ORDER DULU =================
+    const startOrder = document.getElementById('startOrder');
+
+    startOrder.addEventListener('click', () => {
+
+      document.getElementById('menu').scrollIntoView({
+        behavior: 'smooth'
+      });
+
+    });
+
+
+
+    // ================= PILIH MENU =================
+    const orderButtons = document.querySelectorAll('.orderBtn');
+
+    const productName = document.getElementById('productName');
+    const productPrice = document.getElementById('productPrice');
+    const quantity = document.getElementById('quantity');
+    const totalPrice = document.getElementById('totalPrice');
+
+    let currentPrice = 0;
+
+    orderButtons.forEach(button => {
+
+      button.addEventListener('click', () => {
+
+        const name = button.dataset.name;
+        const price = button.dataset.price;
+
+        productName.value = name;
+        productPrice.value = "Rp " + price;
+
+        currentPrice = parseInt(price);
+
+        totalPrice.value = "Rp " + currentPrice;
+
+        // PINDAH KE FORM
+        document.getElementById('order').scrollIntoView({
+          behavior: 'smooth'
+        });
+
+      });
+
+    });
+
+
+
+    // ================= HITUNG TOTAL =================
+    quantity.addEventListener('input', () => {
+
+      const total = currentPrice * quantity.value;
+
+      totalPrice.value = "Rp " + total;
+
+    });
+
+
+
+    // ================= SUBMIT =================
+    const orderForm = document.getElementById('orderForm');
+
+    orderForm.addEventListener('submit', function(e){
+
+      e.preventDefault();
+
+      const customer = document.getElementById('customerName').value;
+      const product = productName.value;
+      const qty = quantity.value;
+      const address = document.getElementById('address').value;
+      const total = totalPrice.value;
+
+      if(customer === "" || product === "" || address === ""){
+
+        alert("Harap isi semua data!");
+        return;
+
+      }
+
+      document.getElementById('result').classList.remove('hidden');
+
+      document.getElementById('resultText').innerHTML = `
+        <p><strong>Nama:</strong> ${customer}</p>
+        <p><strong>Produk:</strong> ${product}</p>
+        <p><strong>Jumlah:</strong> ${qty}</p>
+        <p><strong>Total Harga:</strong> ${total}</p>
+        <p><strong>Alamat:</strong> ${address}</p>
+      `;
+
+      // PINDAH KE HASIL
+      document.getElementById('result').scrollIntoView({
+        behavior: 'smooth'
+      });
+
+      // RESET FORM
+      orderForm.reset();
+
+      productName.value = "";
+      productPrice.value = "";
+      totalPrice.value = "";
+
+    });
+
+  </script>
+
+</body>
+</html>
+```
